@@ -14,7 +14,7 @@ jobs:
         include:
           - {os: ubuntu-24.04, target: linux-x64}
           - {os: ubuntu-24.04-arm, target: linux-arm64}
-          - {os: macos-15, target: darwin-arm64}
+          - {os: macos-15-intel, target: darwin-arm64}
           - {os: macos-15-intel, target: darwin-x64}
           - {os: windows-2025, target: win32-x64}
     runs-on: ${{ matrix.os }}
@@ -22,8 +22,8 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           repository: Discord-Components-Lang/dc-lang-rust
           ref: 3d2202392043dbedc69f6f2e054f5395c1cefae6
@@ -33,15 +33,26 @@ jobs:
           cargo build --manifest-path server/Cargo.toml --locked --release -p dc-lang-lsp
           mkdir -p bin
           cp server/target/release/dcl-lsp${{ runner.os == 'Windows' && '.exe' || '' }} bin/
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
       - run: |
           npm ci --ignore-scripts
           npm test
+      - name: Cross-compile for Apple Silicon after native tests
+        if: matrix.target == 'darwin-arm64'
+        run: |
+          rustup target add aarch64-apple-darwin
+          cargo build --manifest-path server/Cargo.toml --locked --release -p dc-lang-lsp --target aarch64-apple-darwin
+          cp server/target/aarch64-apple-darwin/release/dcl-lsp bin/
+          lipo bin/dcl-lsp -verify_arch arm64
+      - run: |
           npm run package -- --target ${{ matrix.target }}
-          unzip -l *.vsix | grep 'extension/bin/dcl-lsp'
+          python -c 'from zipfile import ZipFile; from pathlib import Path; z=ZipFile(next(Path().glob("*.vsix"))); b=next(Path("bin").iterdir()); assert z.testzip() is None and z.read("extension/bin/"+b.name)==b.read_bytes()'
       - uses: actions/upload-artifact@v4
         with:
           name: packages-${{ matrix.target }}
@@ -54,7 +65,7 @@ jobs:
       contents: write
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: actions/download-artifact@v4
         with:
           pattern: packages*
