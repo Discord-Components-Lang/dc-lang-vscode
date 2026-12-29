@@ -1,0 +1,111 @@
+{
+  "name": "dc-lang-vscode",
+  "version": "0.1.0",
+  "displayName": "Discord Components Lang",
+  "description": "Edit .dc messages and modals, preview templates and export Discord JSON.",
+  "publisher": "Discord-Components-Lang",
+  "author": "Discord Components Lang",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Discord-Components-Lang/dc-lang-vscode",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:dc"
+  ],
+  "scripts": {
+    "build": "tsc && esbuild client/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js",
+    "test": "node --test tests/protocol.cjs",
+    "package": "npm run build && vsce package --no-dependencies"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "dc",
+        "extensions": [
+          ".dc"
+        ],
+        "aliases": [
+          "DC Lang",
+          "dc"
+        ],
+        "configuration": "./client/language.json",
+        "icon": {
+          "light": "./client/dc.svg",
+          "dark": "./client/dc.svg"
+        }
+      }
+    ],
+    "commands": [
+      {
+        "command": "dc.preview",
+        "title": "DC Lang: Open Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "dc.export",
+        "title": "DC Lang: Export JSON"
+      },
+      {
+        "command": "dc.restart",
+        "title": "DC Lang: Restart Language Server"
+      },
+      {
+        "command": "dc.logs",
+        "title": "DC Lang: Show Logs"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "dc.preview",
+          "when": "editorLangId == dc",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Discord Components Lang",
+      "properties": {
+        "dc.serverPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute dcl-lsp path. Restart the server to apply."
+        },
+        "dc.theme": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "darker",
+            "midnight"
+          ],
+          "default": "darker"
+        },
+        "dc.mobile": {
+          "type": "boolean",
+          "default": false
+        },
+        "dc.delay": {
+          "type": "number",
+          "default": 220,
+          "minimum": 50,
+          "maximum": 3000
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.90",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vscode-languageclient": "^9.0.1"
+  }
+}

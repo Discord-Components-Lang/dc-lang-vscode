@@ -1,0 +1,10 @@
+**/*
+!dist/extension.js
+!client/*.html
+!client/*.json
+!client/*.svg
+!bin/*
+!README*.md
+!CHANGELOG.md
+!LICENSE
+!THIRD_PARTY.txt

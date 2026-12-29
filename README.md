@@ -1,0 +1,40 @@
+**English** · [Русский](README.ru.md)
+
+# Discord Components Lang · VS Code
+
+Write Discord Components V2 messages and modals in .dc files. Preview edits before saving and export the rendered JSON.
+
+## Install
+
+Download the archive for your OS and CPU from [Releases](https://github.com/Discord-Components-Lang/dc-lang-vscode/releases). It includes dcl-lsp. No Rust installation is needed. In VS Code 1.90+ run **Extensions: Install from VSIX** and select the VSIX.
+
+## Try Welcome.dc
+
+```dc
+message Welcome(name: String) {
+    text("Hello, $name!")
+}
+```
+
+Run **DC Lang: Open Preview**. Select a template and use **Apply JSON** to update its arguments. **Export JSON** saves the result. Set `dc.theme`, `dc.mobile` and `dc.delay` in Settings. Use **DC Lang: Show Logs** or **DC Lang: Restart Language Server** to troubleshoot.
+
+Set the arguments to `{"name":"Ada"}` to see **Hello, Ada!**
+
+The server provides diagnostics, completion, hover, signatures, definitions, references, rename, formatting, semantic tokens, quick fixes, folding and document symbols. Rename is local to the file. Update external argument keys separately.
+
+[Examples](tests/fixtures) · Set `dc.serverPath` to override the bundled server and restart the language server.
+
+## Build and test
+
+Set DCL_LSP to an absolute path for a custom protocol 1 server. To build from source, clone [dc-lang-rust](https://github.com/Discord-Components-Lang/dc-lang-rust) beside this repository. Example for Linux x64 and Node.js 24. Use the matching target and executable on other platforms.
+
+```sh
+cargo build --manifest-path ../dc-lang-rust/Cargo.toml --release --locked -p dc-lang-lsp
+npm ci
+mkdir -p bin
+cp ../dc-lang-rust/target/release/dcl-lsp bin/
+npm test
+npm run package -- --target linux-x64
+```
+
+[Release notes](CHANGELOG.md) · [Apache-2.0](LICENSE)
