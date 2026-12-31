@@ -52,4 +52,23 @@ message Welcome(first: String, second: String) {
 }
 ```
 
-Pass `{"first":"Ada","second":"Lin"}` to `Welcome` to produce two text elements. Components can call other components in the same file without recursion. Pass caller data explicitly. Only messages and modals appear as preview and render targets. Calls inside modals are invalid.
+Pass `{"first":"Ada","second":"Lin"}` to `Welcome` to produce two text elements. Components can call other components without recursion. Pass caller data explicitly. Only messages and modals appear as preview and render targets. Calls inside modals are invalid.
+
+## Modules
+
+Create two files in the same project. Save `shared.dc` first.
+
+```dc
+const BRAND = "DC"
+struct Player { name: String }
+component Greeting(player: Player) { text("$BRAND ${player.name}") }
+```
+
+`main.dc`
+
+```dc
+import { BRAND, Player, Greeting } from "./shared.dc"
+message Main(player: Player) { text(BRAND) Greeting(player) }
+```
+
+Use Ctrl+Space in the quoted path, import list or call. F12 opens the source declaration. Edit BRAND and check the Main preview. Only local const, struct and component declarations can be imported. Cycles and paths outside the project are rejected.

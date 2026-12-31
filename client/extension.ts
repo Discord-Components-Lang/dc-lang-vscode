@@ -94,6 +94,15 @@ class Preview {
 export async function activate(context: vscode.ExtensionContext) {
   const log = vscode.window.createOutputChannel('Discord Components Lang')
   page = readFileSync(context.asAbsolutePath('client/preview.html'),'utf8')
+  const watcher = vscode.workspace.createFileSystemWatcher('**/*.dc')
+  const refresh = () => panels.forEach(p => p.refresh())
+  const diskChange = (type:number) => async (uri:vscode.Uri) => {
+    if (!client?.isRunning()) return
+    await client.sendNotification('workspace/didChangeWatchedFiles',{changes:[{uri:uri.toString(),type}]})
+    refresh()
+  }
+  context.subscriptions.push(watcher, watcher.onDidChange(diskChange(2)),
+    watcher.onDidCreate(diskChange(1)), watcher.onDidDelete(diskChange(3)))
   async function start() {
     await deactivate()
     const override = config().get<string>('serverPath') || process.env.DCL_LSP
@@ -119,8 +128,8 @@ export async function activate(context: vscode.ExtensionContext) {
   }
   context.subscriptions.push(log,command('restart',start),command('logs',()=>log.show()),
     command('preview',()=>open().panel.reveal(vscode.ViewColumn.Beside)),command('export',()=>open().save()),
-    vscode.workspace.onDidChangeTextDocument(e=>panels.get(e.document)?.refresh()),
-    vscode.workspace.onDidCloseTextDocument(doc=>panels.get(doc)?.panel.dispose()),
+    vscode.workspace.onDidChangeTextDocument(e=>{if(e.document.languageId==='dc') refresh()}),
+    vscode.workspace.onDidCloseTextDocument(doc=>{panels.get(doc)?.panel.dispose(); if(doc.languageId==='dc') refresh()}),
     vscode.workspace.onDidChangeConfiguration(e=>{if(e.affectsConfiguration('dc')) panels.forEach(p=>p.refresh())}),
     {dispose:()=>panels.forEach(p=>p.panel.dispose())})
   await start().catch(report)

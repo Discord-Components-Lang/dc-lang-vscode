@@ -1,3 +1,7 @@
+## 0.3.0
+
+Complete module paths and explicit const, struct and component imports. Go to definitions across project files. Diagnostics and preview follow dependency edits, including unsaved buffers.
+
 ## 0.2.0
 
 Use file-local component declarations in messages. The bundled LSP checks calls, completes parameters, resolves definitions and expands nested elements in previews and JSON export.

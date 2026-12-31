@@ -16,7 +16,8 @@ test('stdio, unsaved edits, template data and export', {timeout:20000}, async t 
   const reports = []
   connection.onNotification('textDocument/publishDiagnostics',report=>reports.push(report))
   connection.listen()
-  const {capabilities} = await request('initialize',{capabilities:{}})
+  const root = require('node:url').pathToFileURL(process.cwd()+'/tests/fixtures/').href
+  const {capabilities} = await request('initialize',{capabilities:{},rootUri:root})
   assert.equal(capabilities.experimental.dcl,1)
   await notify('initialized',{})
   for (const name of ['Welcome','Feedback','Rewards']) {
@@ -40,6 +41,13 @@ test('stdio, unsaved edits, template data and export', {timeout:20000}, async t 
     assert.equal(reports.at(-1).diagnostics.length,0)
     await notify('textDocument/didClose',{textDocument:{uri}})
   }
+  const uri = root+'main.dc', shared = root+'shared.dc'
+  const open = (uri,text) => notify('textDocument/didOpen',{textDocument:{uri,version:1,languageId:'dc',text}})
+  await open(shared,'const BRAND="DC" struct Player { name:String } component Greeting(who:String) { text(who) }')
+  await open(uri,'import { BRAND, Player, Greeting } from "./shared.dc"\nmessage Main(p:Player) { Greeting(BRAND) }')
+  const model = await inspect(request,{uri,version:1},'Main',new Map())
+  assert.equal((await model.preview()).components[0].content,'DC')
+  assert.equal((await request('textDocument/definition',{textDocument:{uri},position:{line:1,character:27}})).uri,shared)
   await request('shutdown')
   await notify('exit')
 })
