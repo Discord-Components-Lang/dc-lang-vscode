@@ -17,6 +17,7 @@ export async function inspect(request: Request, textDocument: {uri: string; vers
     return reply
   }
   const {templates} = await query('templates')
+  if (!templates.length) throw Error('Add a message or modal to preview components.')
   const template = templates.find(t => t.name === selected)?.name ?? templates[0].name
   const {parameters, structures} = await query('parameters', {template})
   let budget = 2048
