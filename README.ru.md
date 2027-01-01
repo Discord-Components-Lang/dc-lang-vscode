@@ -1,9 +1,9 @@
 <div align="center">
   <p><strong>Русский</strong> · <a href="README.md">English</a></p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset=".github/logo-light.svg">
-    <img alt="DC Lang" src=".github/logo-light.svg" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Discord-Components-Lang/dc-lang-vscode/main/.github/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Discord-Components-Lang/dc-lang-vscode/main/.github/logo-light.png">
+    <img alt="DC Lang" src="https://raw.githubusercontent.com/Discord-Components-Lang/dc-lang-vscode/main/.github/logo-light.png" width="420">
   </picture>
   <p>VS Code · Проверяйте сообщения и формы .dc прямо во время редактирования.</p>
 </div>
