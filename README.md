@@ -1,12 +1,25 @@
-**English** · [Русский](README.ru.md)
+<div align="center">
+  <p><a href="README.ru.md">Русский</a> · <strong>English</strong></p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset=".github/logo-light.svg">
+    <img alt="DC Lang" src=".github/logo-light.svg" width="420">
+  </picture>
+  <p>VS Code · Preview .dc messages and modals as you type.</p>
+</div>
 
-# Discord Components Lang · VS Code
+<div align="center">
 
-Write Discord Components V2 messages and modals in .dc files. Preview edits before saving and export the rendered JSON.
+[![release-v0.3.0](https://img.shields.io/badge/release-v0.3.0-5865f2)](https://github.com/Discord-Components-Lang/dc-lang-vscode/releases/tag/v0.3.0) [![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-286a92)](LICENSE)
+
+<a href="#install">Install</a> · <a href="#try-welcomedc">Try Welcome.dc</a> · <a href="#build-and-test">Build and test</a> · <a href="#modules">Modules</a>
+</div>
+
+---
 
 ## Install
 
-Download the archive for your OS and CPU from [Releases](https://github.com/Discord-Components-Lang/dc-lang-vscode/releases). It includes dcl-lsp. No Rust installation is needed. In VS Code 1.90+ run **Extensions: Install from VSIX** and select the VSIX.
+Download the archive for your OS and CPU from [Releases](https://github.com/Discord-Components-Lang/dc-lang-vscode/releases/tag/v0.3.0). It includes dcl-lsp. No Rust installation is needed. In VS Code 1.90+ run **Extensions: Install from VSIX** and select the VSIX.
 
 ## Try Welcome.dc
 
